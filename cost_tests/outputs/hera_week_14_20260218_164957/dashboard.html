@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hera Cost Analysis Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; margin: 0; background-color: #f0f2f5; color: #333; }
+        .container { max-width: 1000px; margin: 40px auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        
+        /* Tab Logic */
+        .tabs { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0 0 20px 0; border-bottom: 2px solid #ddd; }
+        input[type="radio"] { display: none; }
+        label { padding: 12px 24px; cursor: pointer; font-weight: 600; color: #777; transition: all 0.3s; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+        label:hover { color: #3498db; background: #f9f9f9; }
+        input:checked + label { color: #3498db; border-bottom: 3px solid #3498db; }
+        
+        .tab-content { display: none; padding: 20px 0; animation: fadeIn 0.5s; }
+        #tab0:checked ~ #content0, #tab1:checked ~ #content1, #tab2:checked ~ #content2, 
+        #tab3:checked ~ #content3, #tab4:checked ~ #content4, #tab5:checked ~ #content5, 
+        #tab6:checked ~ #content6, #tab7:checked ~ #content7, #tab8:checked ~ #content8 { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Table Styling */
+        h1 { color: #2c3e50; font-size: 1.8em; margin-bottom: 20px; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; border-radius: 8px; overflow: hidden; }
+        th { background: #34495e; color: white; padding: 14px; text-align: right; font-weight: 500; }
+        th:first-child { text-align: left; }
+        td { padding: 12px 14px; border-bottom: 1px solid #eee; text-align: right; }
+        td:first-child { text-align: left; font-weight: 600; color: #444; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: #fcfcfc; }
+        
+        .section-header { background-color: #f8fbfd; font-weight: 700; color: #2980b9; }
+        .section-header td { border-bottom: 2px solid #d6eaf8; padding-top: 20px; }
+        .total-row { background-color: #3498db; color: white !important; font-weight: 700; }
+        .total-row td { color: white !important; border: none; font-size: 1.1em; }
+        
+        .positive { color: #27ae60; font-weight: 600; }
+        .negative { color: #e74c3c; font-weight: 600; }
+        .footer-msg { margin-top: 30px; color: #95a5a6; font-size: 0.85em; text-align: center; border-top: 1px solid #eee; padding-top: 15px; }
+    </style>
+</head>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <a href="../hera_analysis_portal.html" style="text-decoration: none; color: #3498db; font-weight: 600; font-size: 0.9em; display: flex; align-items: center; gap: 5px;">
+                <span>&larr;</span> Analysis Portal
+            </a>
+            <div style="font-size: 0.8em; color: #95a5a6;">Hera Optimization Engine</div>
+        </div>
+        <div class="tabs">
+            
+            <input type="radio" name="tabs" id="tab0" checked>
+            <label for="tab0">Week Total</label>
+        
+            <input type="radio" name="tabs" id="tab1" >
+            <label for="tab1">Day 1</label>
+        
+            <input type="radio" name="tabs" id="tab2" >
+            <label for="tab2">Day 2</label>
+        
+            <input type="radio" name="tabs" id="tab3" >
+            <label for="tab3">Day 3</label>
+        
+            <input type="radio" name="tabs" id="tab4" >
+            <label for="tab4">Day 4</label>
+        
+            <input type="radio" name="tabs" id="tab5" >
+            <label for="tab5">Day 5</label>
+        
+            <input type="radio" name="tabs" id="tab6" >
+            <label for="tab6">Day 6</label>
+        
+            <input type="radio" name="tabs" id="tab7" >
+            <label for="tab7">Day 7</label>
+        
+            
+            <div class="tab-content" id="content0">
+                <h1>📊 Week Total Cost Determination Summary</h1>
+                
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Total Planning</th>
+                    <th>Offtaker 1</th>
+                    <th>Offtaker 2</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="section-header">
+                    <td colspan="4">Energy Flows (MWh)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Consumed</td>
+                    <td>1743.57</td>
+                    <td>871.78</td>
+                    <td>871.78</td>
+                </tr>
+                <tr>
+                    <td>Voluntary Gas Injected (MWh)</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                </tr>
+                <tr>
+                    <td>Truck Filling (MWh)</td>
+                    <td>1244.82</td>
+                    <td>622.41</td>
+                    <td>622.41</td>
+                </tr>
+                <tr>
+                    <td>Gas injected due to MSOL (MWh)</td>
+                    <td>498.75</td>
+                    <td>249.38</td>
+                    <td>249.38</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Costs (€)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Truck Filling (€)</td>
+                    <td>124482 €</td>
+                    <td>62241 €</td>
+                    <td>62241 €</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Gas Injection voluntary (€)</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Revenues (€)</td>
+                </tr>
+                <tr>
+                    <td>Gas Injection Revenues (€)</td>
+                    <td class="positive">7481 €</td>
+                    <td class="positive">3741 €</td>
+                    <td class="positive">3741 €</td>
+                </tr>
+                <tr>
+                    <td>MSOL Coverage (€)</td>
+                    <td>49875 €</td>
+                    <td>24938 €</td>
+                    <td>24938 €</td>
+                </tr>
+                <tr>
+                    <td>aFRR Revenues (€)</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                </tr>
+                
+                
+                <tr class="section-header">
+                    <td colspan="4">Summary</td>
+                </tr>
+                <tr class="total-row">
+                    <td>Net Costs (€)</td>
+                    <td>166876 €</td>
+                    <td>83438 €</td>
+                    <td>83438 €</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/MWh)</td>
+                    <td>95.71</td>
+                    <td>95.71</td>
+                    <td>95.71</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/kg)</td>
+                    <td>3.19</td>
+                    <td>3.19</td>
+                    <td>3.19</td>
+                </tr>
+            </tbody>
+        </table>
+    
+                <p class="footer-msg">Generated from cost_results.csv | Aggregated summary for 10080 timesteps</p>
+            </div>
+        
+            <div class="tab-content" id="content1">
+                <h1>📊 Day 1 Cost Determination Summary</h1>
+                
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Total Planning</th>
+                    <th>Offtaker 1</th>
+                    <th>Offtaker 2</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="section-header">
+                    <td colspan="4">Energy Flows (MWh)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Consumed</td>
+                    <td>380.78</td>
+                    <td>199.76</td>
+                    <td>181.01</td>
+                </tr>
+                <tr>
+                    <td>Voluntary Gas Injected (MWh)</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                </tr>
+                <tr>
+                    <td>Truck Filling (MWh)</td>
+                    <td>358.28</td>
+                    <td>188.51</td>
+                    <td>169.76</td>
+                </tr>
+                <tr>
+                    <td>Gas injected due to MSOL (MWh)</td>
+                    <td>22.50</td>
+                    <td>11.25</td>
+                    <td>11.25</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Costs (€)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Truck Filling (€)</td>
+                    <td>35828 €</td>
+                    <td>18852 €</td>
+                    <td>16976 €</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Gas Injection voluntary (€)</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Revenues (€)</td>
+                </tr>
+                <tr>
+                    <td>Gas Injection Revenues (€)</td>
+                    <td class="positive">338 €</td>
+                    <td class="positive">169 €</td>
+                    <td class="positive">169 €</td>
+                </tr>
+                <tr>
+                    <td>MSOL Coverage (€)</td>
+                    <td>2250 €</td>
+                    <td>1125 €</td>
+                    <td>1125 €</td>
+                </tr>
+                <tr>
+                    <td>aFRR Revenues (€)</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                </tr>
+                
+                
+                <tr class="section-header">
+                    <td colspan="4">Summary</td>
+                </tr>
+                <tr class="total-row">
+                    <td>Net Costs (€)</td>
+                    <td>37740 €</td>
+                    <td>19808 €</td>
+                    <td>17933 €</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/MWh)</td>
+                    <td>99.11</td>
+                    <td>99.16</td>
+                    <td>99.07</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/kg)</td>
+                    <td>3.30</td>
+                    <td>3.31</td>
+                    <td>3.30</td>
+                </tr>
+            </tbody>
+        </table>
+    
+                <p class="footer-msg">Generated from cost_results.csv | Summary for Day 1 (1440 timesteps)</p>
+            </div>
+        
+            <div class="tab-content" id="content2">
+                <h1>📊 Day 2 Cost Determination Summary</h1>
+                
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Total Planning</th>
+                    <th>Offtaker 1</th>
+                    <th>Offtaker 2</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="section-header">
+                    <td colspan="4">Energy Flows (MWh)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Consumed</td>
+                    <td>301.07</td>
+                    <td>150.65</td>
+                    <td>150.43</td>
+                </tr>
+                <tr>
+                    <td>Voluntary Gas Injected (MWh)</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                </tr>
+                <tr>
+                    <td>Truck Filling (MWh)</td>
+                    <td>301.07</td>
+                    <td>150.65</td>
+                    <td>150.43</td>
+                </tr>
+                <tr>
+                    <td>Gas injected due to MSOL (MWh)</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Costs (€)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Truck Filling (€)</td>
+                    <td>30108 €</td>
+                    <td>15064 €</td>
+                    <td>15043 €</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Gas Injection voluntary (€)</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Revenues (€)</td>
+                </tr>
+                <tr>
+                    <td>Gas Injection Revenues (€)</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                </tr>
+                <tr>
+                    <td>MSOL Coverage (€)</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                </tr>
+                <tr>
+                    <td>aFRR Revenues (€)</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                </tr>
+                
+                
+                <tr class="section-header">
+                    <td colspan="4">Summary</td>
+                </tr>
+                <tr class="total-row">
+                    <td>Net Costs (€)</td>
+                    <td>30108 €</td>
+                    <td>15064 €</td>
+                    <td>15043 €</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/MWh)</td>
+                    <td>100.00</td>
+                    <td>100.00</td>
+                    <td>100.00</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/kg)</td>
+                    <td>3.33</td>
+                    <td>3.33</td>
+                    <td>3.33</td>
+                </tr>
+            </tbody>
+        </table>
+    
+                <p class="footer-msg">Generated from cost_results.csv | Summary for Day 2 (1440 timesteps)</p>
+            </div>
+        
+            <div class="tab-content" id="content3">
+                <h1>📊 Day 3 Cost Determination Summary</h1>
+                
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Total Planning</th>
+                    <th>Offtaker 1</th>
+                    <th>Offtaker 2</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="section-header">
+                    <td colspan="4">Energy Flows (MWh)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Consumed</td>
+                    <td>535.59</td>
+                    <td>285.02</td>
+                    <td>250.56</td>
+                </tr>
+                <tr>
+                    <td>Voluntary Gas Injected (MWh)</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                </tr>
+                <tr>
+                    <td>Truck Filling (MWh)</td>
+                    <td>525.59</td>
+                    <td>280.02</td>
+                    <td>245.56</td>
+                </tr>
+                <tr>
+                    <td>Gas injected due to MSOL (MWh)</td>
+                    <td>10.00</td>
+                    <td>5.00</td>
+                    <td>5.00</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Costs (€)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Truck Filling (€)</td>
+                    <td>52559 €</td>
+                    <td>28002 €</td>
+                    <td>24556 €</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Gas Injection voluntary (€)</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Revenues (€)</td>
+                </tr>
+                <tr>
+                    <td>Gas Injection Revenues (€)</td>
+                    <td class="positive">150 €</td>
+                    <td class="positive">75 €</td>
+                    <td class="positive">75 €</td>
+                </tr>
+                <tr>
+                    <td>MSOL Coverage (€)</td>
+                    <td>1000 €</td>
+                    <td>500 €</td>
+                    <td>500 €</td>
+                </tr>
+                <tr>
+                    <td>aFRR Revenues (€)</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                </tr>
+                
+                
+                <tr class="section-header">
+                    <td colspan="4">Summary</td>
+                </tr>
+                <tr class="total-row">
+                    <td>Net Costs (€)</td>
+                    <td>53409 €</td>
+                    <td>28428 €</td>
+                    <td>24982 €</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/MWh)</td>
+                    <td>99.72</td>
+                    <td>99.74</td>
+                    <td>99.70</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/kg)</td>
+                    <td>3.32</td>
+                    <td>3.32</td>
+                    <td>3.32</td>
+                </tr>
+            </tbody>
+        </table>
+    
+                <p class="footer-msg">Generated from cost_results.csv | Summary for Day 3 (1440 timesteps)</p>
+            </div>
+        
+            <div class="tab-content" id="content4">
+                <h1>📊 Day 4 Cost Determination Summary</h1>
+                
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Total Planning</th>
+                    <th>Offtaker 1</th>
+                    <th>Offtaker 2</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="section-header">
+                    <td colspan="4">Energy Flows (MWh)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Consumed</td>
+                    <td>166.12</td>
+                    <td>56.35</td>
+                    <td>109.78</td>
+                </tr>
+                <tr>
+                    <td>Voluntary Gas Injected (MWh)</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                </tr>
+                <tr>
+                    <td>Truck Filling (MWh)</td>
+                    <td>59.88</td>
+                    <td>3.23</td>
+                    <td>56.65</td>
+                </tr>
+                <tr>
+                    <td>Gas injected due to MSOL (MWh)</td>
+                    <td>106.25</td>
+                    <td>53.12</td>
+                    <td>53.12</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Costs (€)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Truck Filling (€)</td>
+                    <td>5988 €</td>
+                    <td>322 €</td>
+                    <td>5665 €</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Gas Injection voluntary (€)</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Revenues (€)</td>
+                </tr>
+                <tr>
+                    <td>Gas Injection Revenues (€)</td>
+                    <td class="positive">1594 €</td>
+                    <td class="positive">797 €</td>
+                    <td class="positive">797 €</td>
+                </tr>
+                <tr>
+                    <td>MSOL Coverage (€)</td>
+                    <td>10625 €</td>
+                    <td>5312 €</td>
+                    <td>5312 €</td>
+                </tr>
+                <tr>
+                    <td>aFRR Revenues (€)</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                </tr>
+                
+                
+                <tr class="section-header">
+                    <td colspan="4">Summary</td>
+                </tr>
+                <tr class="total-row">
+                    <td>Net Costs (€)</td>
+                    <td>15019 €</td>
+                    <td>4838 €</td>
+                    <td>10181 €</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/MWh)</td>
+                    <td>90.41</td>
+                    <td>85.86</td>
+                    <td>92.74</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/kg)</td>
+                    <td>3.01</td>
+                    <td>2.86</td>
+                    <td>3.09</td>
+                </tr>
+            </tbody>
+        </table>
+    
+                <p class="footer-msg">Generated from cost_results.csv | Summary for Day 4 (1440 timesteps)</p>
+            </div>
+        
+            <div class="tab-content" id="content5">
+                <h1>📊 Day 5 Cost Determination Summary</h1>
+                
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Total Planning</th>
+                    <th>Offtaker 1</th>
+                    <th>Offtaker 2</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="section-header">
+                    <td colspan="4">Energy Flows (MWh)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Consumed</td>
+                    <td>120.00</td>
+                    <td>60.00</td>
+                    <td>60.00</td>
+                </tr>
+                <tr>
+                    <td>Voluntary Gas Injected (MWh)</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                </tr>
+                <tr>
+                    <td>Truck Filling (MWh)</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                </tr>
+                <tr>
+                    <td>Gas injected due to MSOL (MWh)</td>
+                    <td>120.00</td>
+                    <td>60.00</td>
+                    <td>60.00</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Costs (€)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Truck Filling (€)</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Gas Injection voluntary (€)</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Revenues (€)</td>
+                </tr>
+                <tr>
+                    <td>Gas Injection Revenues (€)</td>
+                    <td class="positive">1800 €</td>
+                    <td class="positive">900 €</td>
+                    <td class="positive">900 €</td>
+                </tr>
+                <tr>
+                    <td>MSOL Coverage (€)</td>
+                    <td>12000 €</td>
+                    <td>6000 €</td>
+                    <td>6000 €</td>
+                </tr>
+                <tr>
+                    <td>aFRR Revenues (€)</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                </tr>
+                
+                
+                <tr class="section-header">
+                    <td colspan="4">Summary</td>
+                </tr>
+                <tr class="total-row">
+                    <td>Net Costs (€)</td>
+                    <td>10200 €</td>
+                    <td>5100 €</td>
+                    <td>5100 €</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/MWh)</td>
+                    <td>85.00</td>
+                    <td>85.00</td>
+                    <td>85.00</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/kg)</td>
+                    <td>2.83</td>
+                    <td>2.83</td>
+                    <td>2.83</td>
+                </tr>
+            </tbody>
+        </table>
+    
+                <p class="footer-msg">Generated from cost_results.csv | Summary for Day 5 (1440 timesteps)</p>
+            </div>
+        
+            <div class="tab-content" id="content6">
+                <h1>📊 Day 6 Cost Determination Summary</h1>
+                
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Total Planning</th>
+                    <th>Offtaker 1</th>
+                    <th>Offtaker 2</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="section-header">
+                    <td colspan="4">Energy Flows (MWh)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Consumed</td>
+                    <td>120.00</td>
+                    <td>60.00</td>
+                    <td>60.00</td>
+                </tr>
+                <tr>
+                    <td>Voluntary Gas Injected (MWh)</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                </tr>
+                <tr>
+                    <td>Truck Filling (MWh)</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                </tr>
+                <tr>
+                    <td>Gas injected due to MSOL (MWh)</td>
+                    <td>120.00</td>
+                    <td>60.00</td>
+                    <td>60.00</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Costs (€)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Truck Filling (€)</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Gas Injection voluntary (€)</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Revenues (€)</td>
+                </tr>
+                <tr>
+                    <td>Gas Injection Revenues (€)</td>
+                    <td class="positive">1800 €</td>
+                    <td class="positive">900 €</td>
+                    <td class="positive">900 €</td>
+                </tr>
+                <tr>
+                    <td>MSOL Coverage (€)</td>
+                    <td>12000 €</td>
+                    <td>6000 €</td>
+                    <td>6000 €</td>
+                </tr>
+                <tr>
+                    <td>aFRR Revenues (€)</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                </tr>
+                
+                
+                <tr class="section-header">
+                    <td colspan="4">Summary</td>
+                </tr>
+                <tr class="total-row">
+                    <td>Net Costs (€)</td>
+                    <td>10200 €</td>
+                    <td>5100 €</td>
+                    <td>5100 €</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/MWh)</td>
+                    <td>85.00</td>
+                    <td>85.00</td>
+                    <td>85.00</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/kg)</td>
+                    <td>2.83</td>
+                    <td>2.83</td>
+                    <td>2.83</td>
+                </tr>
+            </tbody>
+        </table>
+    
+                <p class="footer-msg">Generated from cost_results.csv | Summary for Day 6 (1440 timesteps)</p>
+            </div>
+        
+            <div class="tab-content" id="content7">
+                <h1>📊 Day 7 Cost Determination Summary</h1>
+                
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Total Planning</th>
+                    <th>Offtaker 1</th>
+                    <th>Offtaker 2</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="section-header">
+                    <td colspan="4">Energy Flows (MWh)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Consumed</td>
+                    <td>120.00</td>
+                    <td>60.00</td>
+                    <td>60.00</td>
+                </tr>
+                <tr>
+                    <td>Voluntary Gas Injected (MWh)</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                </tr>
+                <tr>
+                    <td>Truck Filling (MWh)</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                </tr>
+                <tr>
+                    <td>Gas injected due to MSOL (MWh)</td>
+                    <td>120.00</td>
+                    <td>60.00</td>
+                    <td>60.00</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Costs (€)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Truck Filling (€)</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Gas Injection voluntary (€)</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Revenues (€)</td>
+                </tr>
+                <tr>
+                    <td>Gas Injection Revenues (€)</td>
+                    <td class="positive">1800 €</td>
+                    <td class="positive">900 €</td>
+                    <td class="positive">900 €</td>
+                </tr>
+                <tr>
+                    <td>MSOL Coverage (€)</td>
+                    <td>12000 €</td>
+                    <td>6000 €</td>
+                    <td>6000 €</td>
+                </tr>
+                <tr>
+                    <td>aFRR Revenues (€)</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                    <td class="positive">0 €</td>
+                </tr>
+                
+                
+                <tr class="section-header">
+                    <td colspan="4">Summary</td>
+                </tr>
+                <tr class="total-row">
+                    <td>Net Costs (€)</td>
+                    <td>10200 €</td>
+                    <td>5100 €</td>
+                    <td>5100 €</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/MWh)</td>
+                    <td>85.00</td>
+                    <td>85.00</td>
+                    <td>85.00</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/kg)</td>
+                    <td>2.83</td>
+                    <td>2.83</td>
+                    <td>2.83</td>
+                </tr>
+            </tbody>
+        </table>
+    
+                <p class="footer-msg">Generated from cost_results.csv | Summary for Day 7 (1440 timesteps)</p>
+            </div>
+        
+        </div>
+    </div>
+</body>
+</html>

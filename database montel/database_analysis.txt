@@ -1,0 +1,92 @@
+✓ Connexion à la base de données établie avec succès!
+
+================================================================================
+EXPLORATION DE LA BASE DE DONNÉES - MARCHÉ ÉLECTRICITÉ & GAZ
+================================================================================
+
+📊 Nombre total de tables: 4
+
+Liste des tables:
+table_schema         table_name
+      public              curve
+      public     curve_instance
+      public        curve_point
+      public elia_afrr_capacity
+
+================================================================================
+DÉTAILS DES TABLES
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+📋 Table: public.curve
+────────────────────────────────────────────────────────────────────────────────
+
+  Nombre de lignes: 4
+
+  🔑 Clés primaires: curve_id
+
+  📐 Structure (7 colonnes):
+    • curve_id                       integer              NOT NULL DEFAULT nextval('curve_curve_id_seq'::regclass)
+    • provider                       text                 NOT NULL
+    • name                           text                 NOT NULL
+    • commodity                      text                 NOT NULL
+    • market_area                    text                 NOT NULL
+    • product                        text                 NOT NULL
+    • granularity                    text                 NOT NULL
+
+────────────────────────────────────────────────────────────────────────────────
+📋 Table: public.curve_instance
+────────────────────────────────────────────────────────────────────────────────
+
+  Nombre de lignes: 2,766
+
+  🔑 Clés primaires: curve_instance_id
+
+  📐 Structure (4 colonnes):
+    • curve_instance_id              integer              NOT NULL DEFAULT nextval('curve_instance_curve_instance_id_seq'::regclass)
+    • curve_id                       integer              NOT NULL
+    • issue_datetime                 timestamp with time zone NOT NULL
+    • fetched_at                     timestamp with time zone NOT NULL DEFAULT now()
+
+  🔗 Clés étrangères:
+    • curve_id → public.curve.curve_id
+
+────────────────────────────────────────────────────────────────────────────────
+📋 Table: public.curve_point
+────────────────────────────────────────────────────────────────────────────────
+
+  Nombre de lignes: 2,352,645
+
+  🔑 Clés primaires: curve_instance_id, delivery_datetime
+
+  📐 Structure (3 colonnes):
+    • curve_instance_id              integer              NOT NULL
+    • delivery_datetime              timestamp with time zone NOT NULL
+    • value                          double precision     NOT NULL
+
+  🔗 Clés étrangères:
+    • curve_instance_id → public.curve_instance.curve_instance_id
+
+────────────────────────────────────────────────────────────────────────────────
+📋 Table: public.elia_afrr_capacity
+────────────────────────────────────────────────────────────────────────────────
+
+  Nombre de lignes: 1,080
+
+  🔑 Clés primaires: deliverydate, capacitybiddeliveryperiod
+
+  📐 Structure (8 colonnes):
+    • deliverydate                   date                 NOT NULL
+    • capacitybiddeliveryperiod      integer              NOT NULL
+    • afrrofferedvolumeupmw          double precision     NULL
+    • priceupmwh                     double precision     NULL
+    • afrrofferedvolumedownmw        double precision     NULL
+    • pricedownmwh                   double precision     NULL
+    • selectedbyoptimizer            boolean              NULL
+    • fetched_at                     timestamp with time zone NOT NULL DEFAULT now()
+
+================================================================================
+✓ Exploration terminée - 2026-02-27 14:54:46
+================================================================================
+
+📄 Résultats sauvegardés dans: database_analysis.txt

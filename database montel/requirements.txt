@@ -1,0 +1,10 @@
+# Requirements pour l'exploration de la base de données
+
+# Connexion PostgreSQL
+psycopg2-binary>=2.9.9
+
+# Analyse de données
+pandas>=2.0.0
+
+# Utilitaires optionnels
+python-dotenv>=1.0.0

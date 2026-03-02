@@ -1,0 +1,132 @@
+{
+    "L1": {
+        "Name": "Offtaker 1 (Bays 1 & 2)",
+        "Total_Objective": 40400.43,
+        "Cost": {
+            "Truck_Filling": 28253.74,
+            "MSOL_Penalty": 14295.47
+        },
+        "Revenue": {
+            "aFRR": 0.0,
+            "Gas_Injection": 2148.78
+        },
+        "Energy": {
+            "Truck_Filling": 282.58,
+            "MSOL_Coverage": 142.68,
+            "H2_Produced": 212.63
+        }
+    },
+    "L2": {
+        "Name": "Offtaker 2 (Bays 3 & 4)",
+        "Total_Objective": 42950.39,
+        "Cost": {
+            "Truck_Filling": 33902.0,
+            "MSOL_Penalty": 10644.21
+        },
+        "Revenue": {
+            "aFRR": 0.0,
+            "Gas_Injection": 1595.82
+        },
+        "Energy": {
+            "Truck_Filling": 339.06,
+            "MSOL_Coverage": 106.48,
+            "H2_Produced": 222.77
+        }
+    },
+    "Plant": {
+        "Name": "Plant Summary (Total)",
+        "Total_Objective": 83350.82,
+        "Cost": {
+            "Truck_Filling": 62155.74,
+            "MSOL_Penalty": 24939.68
+        },
+        "Revenue": {
+            "aFRR": 0.0,
+            "Gas_Injection": 3744.6
+        },
+        "Energy": {
+            "Truck_Filling": 621.64,
+            "MSOL_Coverage": 249.16,
+            "H2_Produced": 435.4
+        }
+    },
+    "Trucks": [
+        {
+            "TruckID": "Load_1",
+            "Offtaker": "Messer Belgium NV",
+            "Required": 56.5,
+            "Actual": 56.48,
+            "Progress": 99.96
+        },
+        {
+            "TruckID": "Load_7",
+            "Offtaker": "Virya Energy NV",
+            "Required": 56.5,
+            "Actual": 56.48,
+            "Progress": 99.96
+        },
+        {
+            "TruckID": "Load_8",
+            "Offtaker": "Virya Energy NV",
+            "Required": 56.5,
+            "Actual": 56.48,
+            "Progress": 99.96
+        },
+        {
+            "TruckID": "Load_2",
+            "Offtaker": "Messer Belgium NV",
+            "Required": 56.5,
+            "Actual": 56.48,
+            "Progress": 99.96
+        },
+        {
+            "TruckID": "Load_9",
+            "Offtaker": "Virya Energy NV",
+            "Required": 56.5,
+            "Actual": 56.49,
+            "Progress": 99.98
+        },
+        {
+            "TruckID": "Load_3",
+            "Offtaker": "Messer Belgium NV",
+            "Required": 56.5,
+            "Actual": 56.52,
+            "Progress": 100.04
+        },
+        {
+            "TruckID": "Load_4",
+            "Offtaker": "Messer Belgium NV",
+            "Required": 56.5,
+            "Actual": 56.44,
+            "Progress": 99.89
+        },
+        {
+            "TruckID": "Load_10",
+            "Offtaker": "Virya Energy NV",
+            "Required": 56.5,
+            "Actual": 56.53,
+            "Progress": 100.06
+        },
+        {
+            "TruckID": "Load_5",
+            "Offtaker": "Messer Belgium NV",
+            "Required": 56.5,
+            "Actual": 56.55,
+            "Progress": 100.09
+        },
+        {
+            "TruckID": "Load_11",
+            "Offtaker": "Virya Energy NV",
+            "Required": 56.5,
+            "Actual": 56.48,
+            "Progress": 99.97
+        },
+        {
+            "TruckID": "Load_6",
+            "Offtaker": "Messer Belgium NV",
+            "Required": 56.5,
+            "Actual": 56.48,
+            "Progress": 99.97
+        }
+    ]
+}

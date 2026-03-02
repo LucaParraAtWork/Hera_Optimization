@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hera Analysis Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #0f172a; color: white; margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+        .container { max-width: 900px; padding: 40px; text-align: center; }
+        h1 { font-size: 3rem; background: linear-gradient(to right, #38bdf8, #2563eb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 40px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 40px; }
+        .week-card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .week-card:hover { transform: translateY(-8px); border-color: #38bdf8; box-shadow: 0 12px 24px rgba(0,0,0,0.4), 0 0 20px rgba(56, 189, 248, 0.2); background: #1e3a8a; }
+        .week-num { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; color: #38bdf8; }
+        .week-status { font-size: 0.9rem; color: #94a3b8; margin-bottom: 24px; }
+        .week-view { color: #f8fafc; font-weight: 600; font-size: 0.95rem; }
+        .header-sub { color: #94a3b8; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hera Analysis Portal</h1>
+        <p class="header-sub">Operational and economic performance across optimization cycles</p>
+        <div class="grid">
+            
+            <div class="week-card" onclick="window.location.href='hera_week_13_20260224_122752/dashboard.html'">
+                <div class="week-num">Week 13</div>
+                <div class="week-status">Analysis Complete</div>
+                <div class="week-view">View Dashboard &rarr;</div>
+            </div>
+        
+            <div class="week-card" onclick="window.location.href='hera_week_14_20260224_123248/dashboard.html'">
+                <div class="week-num">Week 14</div>
+                <div class="week-status">Analysis Complete</div>
+                <div class="week-view">View Dashboard &rarr;</div>
+            </div>
+        
+            <div class="week-card" onclick="window.location.href='hera_week_15_20260224_123740/dashboard.html'">
+                <div class="week-num">Week 15</div>
+                <div class="week-status">Analysis Complete</div>
+                <div class="week-view">View Dashboard &rarr;</div>
+            </div>
+        
+            <div class="week-card" onclick="window.location.href='hera_week_16_20260224_124238/dashboard.html'">
+                <div class="week-num">Week 16</div>
+                <div class="week-status">Analysis Complete</div>
+                <div class="week-view">View Dashboard &rarr;</div>
+            </div>
+        
+        </div>
+    </div>
+</body>
+</html>

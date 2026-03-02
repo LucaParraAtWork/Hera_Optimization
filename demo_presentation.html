@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hera Demo Presentation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #1e1e1e;
+            color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        .header {
+            padding: 1rem;
+            background-color: #2d2d2d;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .container {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #252526;
+            overflow-y: auto;
+            border-right: 1px solid #3e3e42;
+        }
+        .slide-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .slide-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #3e3e42;
+            transition: background 0.2s;
+            font-size: 0.9rem;
+        }
+        .slide-item:hover {
+            background-color: #37373d;
+        }
+        .slide-item.active {
+            background-color: #007acc;
+            color: white;
+        }
+        .viewer {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-color: #1e1e1e;
+            position: relative;
+        }
+        .viewer img {
+            max-width: 100%;
+            max-height: 90%;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            border: 1px solid #3e3e42;
+        }
+        .caption {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007acc;
+            border: none;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover {
+            background-color: #005a9e;
+        }
+        button:disabled {
+            background-color: #444;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Hera Demo Flow</h2>
+        <div>Use Arrow Keys to Navigate</div>
+    </div>
+    <div class="container">
+        <div class="sidebar">
+            <ul class="slide-list" id="slideList">
+                <!-- Items populated by JS -->
+            </ul>
+        </div>
+        <div class="viewer">
+            <img id="currentImage" src="" alt="Slide">
+            <div class="caption" id="currentCaption"></div>
+            
+            <div class="controls">
+                <button id="prevBtn" onclick="prevSlide()">Previous</button>
+                <button id="nextBtn" onclick="nextSlide()">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const slides = [{'title': 'Week 13 - Maintenance', 'path': 'demo_results/week_13/01_Maintenance.png', 'desc': 'Demonstration step for Week 13: Maintenance'}, {'title': 'Week 13 - Template', 'path': 'demo_results/week_13/01_z_Template.png', 'desc': 'Demonstration step for Week 13: Template'}, {'title': 'Week 13 - Nominations', 'path': 'demo_results/week_13/02_Nominations.png', 'desc': 'Demonstration step for Week 13: Nominations'}, {'title': 'Week 13 - Profiles', 'path': 'demo_results/week_13/03_Profiles.png', 'desc': 'Demonstration step for Week 13: Profiles'}, {'title': 'Week 13 - Occupancy', 'path': 'demo_results/week_13/04_Occupancy.png', 'desc': 'Demonstration step for Week 13: Occupancy'}, {'title': 'Week 13 - Cost Breakdown', 'path': 'demo_results/week_13/05_Cost_Breakdown.png', 'desc': 'Demonstration step for Week 13: Cost Breakdown'}, {'title': 'Week 14 - Maintenance', 'path': 'demo_results/week_14/01_Maintenance.png', 'desc': 'Demonstration step for Week 14: Maintenance'}, {'title': 'Week 14 - Template', 'path': 'demo_results/week_14/01_z_Template.png', 'desc': 'Demonstration step for Week 14: Template'}, {'title': 'Week 14 - Nominations', 'path': 'demo_results/week_14/02_Nominations.png', 'desc': 'Demonstration step for Week 14: Nominations'}, {'title': 'Week 14 - Profiles', 'path': 'demo_results/week_14/03_Profiles.png', 'desc': 'Demonstration step for Week 14: Profiles'}, {'title': 'Week 14 - Occupancy', 'path': 'demo_results/week_14/04_Occupancy.png', 'desc': 'Demonstration step for Week 14: Occupancy'}, {'title': 'Week 14 - Cost Breakdown', 'path': 'demo_results/week_14/05_Cost_Breakdown.png', 'desc': 'Demonstration step for Week 14: Cost Breakdown'}, {'title': 'Week 15 - Maintenance', 'path': 'demo_results/week_15/01_Maintenance.png', 'desc': 'Demonstration step for Week 15: Maintenance'}, {'title': 'Week 15 - Template', 'path': 'demo_results/week_15/01_z_Template.png', 'desc': 'Demonstration step for Week 15: Template'}, {'title': 'Week 15 - Nominations', 'path': 'demo_results/week_15/02_Nominations.png', 'desc': 'Demonstration step for Week 15: Nominations'}, {'title': 'Week 15 - Profiles', 'path': 'demo_results/week_15/03_Profiles.png', 'desc': 'Demonstration step for Week 15: Profiles'}, {'title': 'Week 15 - Occupancy', 'path': 'demo_results/week_15/04_Occupancy.png', 'desc': 'Demonstration step for Week 15: Occupancy'}, {'title': 'Week 15 - Cost Breakdown', 'path': 'demo_results/week_15/05_Cost_Breakdown.png', 'desc': 'Demonstration step for Week 15: Cost Breakdown'}, {'title': 'Week 16 - Maintenance', 'path': 'demo_results/week_16/01_Maintenance.png', 'desc': 'Demonstration step for Week 16: Maintenance'}, {'title': 'Week 16 - Template', 'path': 'demo_results/week_16/01_z_Template.png', 'desc': 'Demonstration step for Week 16: Template'}, {'title': 'Week 16 - Nominations', 'path': 'demo_results/week_16/02_Nominations.png', 'desc': 'Demonstration step for Week 16: Nominations'}, {'title': 'Week 16 - Profiles', 'path': 'demo_results/week_16/03_Profiles.png', 'desc': 'Demonstration step for Week 16: Profiles'}, {'title': 'Week 16 - Occupancy', 'path': 'demo_results/week_16/04_Occupancy.png', 'desc': 'Demonstration step for Week 16: Occupancy'}, {'title': 'Week 16 - Cost Breakdown', 'path': 'demo_results/week_16/05_Cost_Breakdown.png', 'desc': 'Demonstration step for Week 16: Cost Breakdown'}];
+        let currentIndex = 0;
+
+        const imgEl = document.getElementById('currentImage');
+        const captionEl = document.getElementById('currentCaption');
+        const listEl = document.getElementById('slideList');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function init() {
+            // Build list
+            slides.forEach((slide, index) => {
+                const li = document.createElement('li');
+                li.className = 'slide-item';
+                li.textContent = slide.title;
+                li.onclick = () => showSlide(index);
+                li.id = 'slide-' + index;
+                listEl.appendChild(li);
+            });
+            showSlide(0);
+        }
+
+        function showSlide(index) {
+            if (index < 0 || index >= slides.length) return;
+            currentIndex = index;
+            
+            const slide = slides[index];
+            imgEl.src = slide.path;
+            captionEl.textContent = slide.title;
+
+            // Update active state in sidebar
+            document.querySelectorAll('.slide-item').forEach(el => el.classList.remove('active'));
+            document.getElementById('slide-' + index).classList.add('active');
+
+            // Scroll sidebar
+            document.getElementById('slide-' + index).scrollIntoView({behavior: "smooth", block: "nearest"});
+
+            // Update buttons
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === slides.length - 1;
+        }
+
+        function nextSlide() {
+            showSlide(currentIndex + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentIndex - 1);
+        }
+
+        // Keyboard nav
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        init();
+    </script>
+</body>
+</html>
+    

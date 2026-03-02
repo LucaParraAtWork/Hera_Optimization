@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cost Determination Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th {
+            background-color: #34495e;
+            color: white;
+            padding: 12px;
+            text-align: right;
+            font-weight: 600;
+        }
+        th:first-child {
+            text-align: left;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: right;
+        }
+        td:first-child {
+            text-align: left;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        .section-header {
+            background-color: #ecf0f1;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .total-row {
+            background-color: #3498db;
+            color: white;
+            font-weight: 700;
+        }
+        .total-row td {
+            border-bottom: none;
+        }
+        .positive {
+            color: #27ae60;
+        }
+        .negative {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Day 2 Cost Determination Summary</h1>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Total Planning</th>
+                    <th>Offtaker 1</th>
+                    <th>Offtaker 2</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="section-header">
+                    <td colspan="4">Energy Flows (MWh)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Consumed</td>
+                    <td>192.00</td>
+                    <td>105.27</td>
+                    <td>86.73</td>
+                </tr>
+                <tr>
+                    <td>Voluntary Gas Injected (MWh)</td>
+                    <td>120.00</td>
+                    <td>57.60</td>
+                    <td>62.40</td>
+                </tr>
+                <tr>
+                    <td>Truck Filling (MWh)</td>
+                    <td>72.00</td>
+                    <td>48.00</td>
+                    <td>24.00</td>
+                </tr>
+                <tr>
+                    <td>Gas injected due to MSOL (MWh)</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Costs (€)</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Truck Filling (€)</td>
+                    <td>7200 €</td>
+                    <td>4800 €</td>
+                    <td>2400 €</td>
+                </tr>
+                <tr>
+                    <td>Electricity Costs for Gas Injection voluntary (€)</td>
+                    <td>12000 €</td>
+                    <td>5727 €</td>
+                    <td>6273 €</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Revenues (€)</td>
+                </tr>
+                <tr>
+                    <td>Gas Injection Revenues (€)</td>
+                    <td class="positive">1800 €</td>
+                    <td class="positive">859 €</td>
+                    <td class="positive">941 €</td>
+                </tr>
+                <tr>
+                    <td>MSOL Coverage (€)</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                    <td>0 €</td>
+                </tr>
+                
+                <tr class="section-header">
+                    <td colspan="4">Summary</td>
+                </tr>
+                <tr class="total-row">
+                    <td>Net Costs (€)</td>
+                    <td>17400 €</td>
+                    <td>9668 €</td>
+                    <td>7732 €</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/MWh)</td>
+                    <td>90.62</td>
+                    <td>91.55</td>
+                    <td>89.49</td>
+                </tr>
+                <tr>
+                    <td>NCC (€/kg)</td>
+                    <td>3.02</td>
+                    <td>3.05</td>
+                    <td>2.98</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <p style="margin-top: 30px; color: #7f8c8d; font-size: 0.9em;">
+            Generated from cost_results.csv | Summary for the second day of the week (1440 timesteps)
+        </p>
+    </div>
+</body>
+</html>
